@@ -1,0 +1,15 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Ll]ogs/
+[Uu]serSettings/
+.uloop/
+.vs/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.pdb
+*.mdb

@@ -1,0 +1,16 @@
+{
+  "name": "MUD.Modules.Lines.Picking",
+  "rootNamespace": "MUD.Modules.Lines.Picking",
+  "references": [
+    "MUD.Modules.Lines.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

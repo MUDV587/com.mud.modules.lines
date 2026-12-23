@@ -1,0 +1,18 @@
+{
+  "name": "MUD.Modules.Lines.URP",
+  "rootNamespace": "MUD.Modules.Lines.URP",
+  "references": [
+    "MUD.Modules.Lines.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

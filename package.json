@@ -1,0 +1,34 @@
+{
+  "name": "com.mud.modules.lines",
+  "version": "0.1.0",
+  "displayName": "MUD.Modules.Lines",
+  "description": "Universal 2D/3D line rendering engine for Unity URP with pluggable backends, analytic AA, and picking extensions.",
+  "unity": "2022.3",
+  "license": "MIT",
+  "category": "Framework",
+  "type": "library",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "14.0.0"
+  },
+  "keywords": [
+    "line",
+    "rendering",
+    "2d",
+    "3d",
+    "urp",
+    "polyline",
+    "analytic-aa"
+  ],
+  "author": {
+    "name": "MUD",
+    "email": "1071458987@qq.com",
+    "url": "https://github.com/MUDV587"
+  },
+  "samples": [
+    {
+      "displayName": "Line Demos",
+      "description": "Basic 2D/3D line rendering, polyline editing, depth/blend modes, and CPU picking examples.",
+      "path": "Samples~/LineDemo"
+    }
+  ]
+}

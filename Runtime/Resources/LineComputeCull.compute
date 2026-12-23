@@ -1,0 +1,52 @@
+#pragma kernel CullSegments
+
+struct GpuSegment
+{
+    float3 a; float arcFlag;
+    float3 b; float styleIndex;
+    float4 color;
+    float4 params; // halfWidth, widthMode, arcA, arcB
+    float4 dash;
+    float4 extra0; // prev.xyz, joinModeAtA
+    float4 extra1; // next.xyz, joinModeAtB
+    float4 extra2; // capMode,hasPrev,hasNext,isClosed
+};
+
+StructuredBuffer<GpuSegment> _Segments;
+AppendStructuredBuffer<uint> _VisibleIndices;
+cbuffer CullParams
+{
+    float4 _FrustumPlanes[6];
+    uint _SegmentCount;
+    float4 _CullPadding; // x = world-space size of one screen pixel at the far plane, y = join/cap miter padding factor
+};
+
+bool SphereInFrustum(float3 center, float radius)
+{
+    [unroll]
+    for (int i = 0; i < 6; i++)
+    {
+        if (dot(_FrustumPlanes[i].xyz, center) + _FrustumPlanes[i].w < -radius)
+            return false;
+    }
+    return true;
+}
+
+[numthreads(64,1,1)]
+void CullSegments(uint3 id : SV_DispatchThreadID)
+{
+    uint idx = id.x;
+    if (idx >= _SegmentCount) return;
+    GpuSegment s = _Segments[idx];
+    bool pixelWidth = s.params.y < 0.5;
+    float worldPerPixel = _CullPadding.x;
+    float minRadius = max(s.params.x, 0.01);
+    float3 center = (s.a + s.b) * 0.5;
+    float halfWidthWorld = pixelWidth ? minRadius * worldPerPixel : minRadius;
+    // Pad for joins/caps (miter spikes + round caps can extend well past the segment).
+    // The batch's max miter ratio is honoured instead of a fixed 12x.
+    float padFactor = max(_CullPadding.y, 12.0);
+    float radius = length(s.b - s.a) * 0.5 + halfWidthWorld * padFactor;
+    if (SphereInFrustum(center, radius))
+        _VisibleIndices.Append(idx);
+}
